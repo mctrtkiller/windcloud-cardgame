@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>裂石 Split Stone</title><style>
+*{box-sizing:border-box}
+:root{--ink:#0d0a0a;--paper:#f3e9da;--dim:#c9bba8;--gold:#f0cd8f;--red:#a01d17;--h2:#e8b45c;--h1:#b9c7a4;--h0:#8fb4c9;--kai:"DFKai-SB","BiauKai","KaiTi","STKaiti","PMingLiU",serif;--serif:Georgia,"Times New Roman",serif;--u:min(1vw,1.7778vh)}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:var(--serif);overflow:hidden;font-size:calc(var(--u)*1.25)}
+#view canvas{position:fixed;inset:0;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.zh{font-family:var(--kai)}
+#ui{position:fixed;inset:0;z-index:10;pointer-events:none}#ui button{pointer-events:auto}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(10,7,6,.78) 0,rgba(10,7,6,.35) 24%,rgba(10,7,6,0) 40%,rgba(10,7,6,0) 82%,rgba(10,7,6,.55) 100%)}
+#menu,#over2,#learn{position:fixed;inset:0;z-index:40;display:none}#menu.on,#over2.on,#learn.on{display:block}
+#menu{background:linear-gradient(90deg,rgba(11,8,8,.94) 0,rgba(11,8,8,.86) 32%,rgba(11,8,8,.4) 52%,rgba(11,8,8,0) 70%)}
+.in{position:absolute;left:6vw;top:0;bottom:0;width:46vw;display:flex;flex-direction:column;justify-content:center}
+h1{margin:0;font-weight:400;display:flex;align-items:flex-end;gap:.25em;font-size:10rem;line-height:.95;white-space:nowrap}h1 b{font-weight:400;font-family:var(--kai)}h1 span{font-size:.2em;color:var(--dim);padding-bottom:.5em;white-space:nowrap}
+.big{align-self:flex-start;margin:2.6rem 0 1.8rem;padding:.6em 1.9em;font-size:1.8rem;background:var(--red);color:#fff6e8}.big:hover,.big:focus-visible{background:#c22c21;outline:none}
+#how{color:var(--dim);line-height:1.6;max-width:32em;margin:0}.small{color:var(--dim);margin-top:1.4rem;align-self:flex-start;border-bottom:1px solid currentColor;padding:0 0 .15em}.small:hover{color:var(--gold)}
+#credit{position:absolute;left:6vw;bottom:1.6vh;font-size:.78rem;color:var(--dim);margin:0}
+#hud{display:none}#hud.on{display:block}
+.who{position:absolute;top:1.6rem;width:30rem}.who.m{left:2.2rem}.who.f{right:2.2rem;text-align:right}
+.nm{font-size:1.55rem;line-height:1.1;margin-bottom:.45rem;text-shadow:0 1px 6px #000}.nm small{font-size:.62em;color:var(--dim);margin:0 .5em}
+.hp{height:.95rem;background:rgba(0,0,0,.62);position:relative;overflow:hidden}.hp i,.hp b{position:absolute;inset:0;transform-origin:left;display:block}.f .hp i,.f .hp b{transform-origin:right}.hp b{background:#e9d6b0;transition:transform .7s .25s}.hp i{background:#b3281e;transition:transform .12s}
+.num,#df,#over2 p{white-space:pre}.num{font-size:.95rem;margin-top:.3rem;color:var(--paper);text-shadow:0 1px 4px #000}.ba{height:.34rem;background:rgba(0,0,0,.6);margin-top:.35rem;overflow:hidden}.ba i{display:block;height:100%;background:var(--gold);transform-origin:right;transition:transform .2s}
+#int:empty{display:none}#int{position:absolute;top:7.6rem;right:2.2rem;padding:.35rem .8rem .5rem;background:rgba(10,7,6,.62);text-align:right;font-size:1.05rem;text-shadow:0 1px 4px #000}#int span{display:inline-block;margin-left:.9rem}#int em{font-style:normal;font-size:1.45rem;margin-left:.25rem}#int .r{color:#ff7a66}
+.h2{color:var(--h2)}.h1{color:var(--h1)}.h0{color:var(--h0)}
+#plan{position:absolute;left:0;right:0;bottom:1.4rem;display:none}#plan.on{display:block}
+#row{display:flex;justify-content:center;align-items:flex-end;gap:.7rem}
+.c{position:relative;width:10.5rem;height:14.4rem;background:#17110e;transition:transform .14s,filter .14s;overflow:hidden;border-bottom:.32rem solid var(--k)}.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c:hover,.c:focus-visible{transform:translateY(-.8rem);outline:none}.c.sel{transform:translateY(-2rem)}.c.off{filter:grayscale(.8) brightness(.5)}
+.c .t{position:absolute;left:0;right:0;bottom:0;padding:3.4rem .7rem .55rem;background:linear-gradient(0deg,rgba(12,8,7,.96) 30%,rgba(12,8,7,0))}.c .t b{display:block;font-weight:400;font-size:1.42rem;line-height:1.1}.c .t span{display:block;font-size:.84rem;color:var(--dim);min-height:2.3em;line-height:1.2;margin-top:.2rem}
+.c .co{position:absolute;left:.5rem;top:.35rem;font-size:1.7rem;text-shadow:0 1px 5px #000,0 0 2px #000}.c .dm{position:absolute;right:.6rem;top:.35rem;font-size:1.7rem;text-shadow:0 1px 5px #000,0 0 2px #000}.c .hh{color:var(--k)}
+.c .or{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:4rem;color:#fff;text-shadow:0 0 14px #000,0 0 3px #000}
+#side{position:absolute;right:2.2rem;bottom:.6rem;text-align:right}#side .go{font-size:1.7rem;padding:.5em 1.1em;background:var(--red)}#side .go:hover,#side .go:focus-visible{background:#c22c21;outline:none}#side .go small{display:block;font-size:.6em;color:#f6d9c2}
+#br{position:absolute;left:2.2rem;bottom:.6rem;font-size:1.05rem;line-height:1.7}#br i{display:inline-block;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--gold);margin-right:.35rem;vertical-align:-.15em}#br i.x{background:rgba(255,255,255,.18)}
+#hint{position:absolute;left:0;right:0;bottom:17.6rem;text-align:center;font-size:1.15rem;text-shadow:0 1px 5px #000}
+#df{position:absolute;left:0;right:0;bottom:3rem;text-align:center;font-size:1.35rem;display:none;text-shadow:0 1px 6px #000}#df.on{display:block}#df small{display:block;color:#ff9a88;font-size:.8em;margin-top:.3em}
+#tt{position:absolute;right:6vw;bottom:16vh;text-align:right;display:none;text-shadow:0 2px 12px #000}#tt.on{display:block}#tt b{font-weight:400;font-size:7rem;line-height:1}#tt span{display:block;font-size:1.8rem;color:var(--dim)}
+#ring{position:absolute;left:0;top:0;width:100%;height:100%}
+#learn{background:rgba(9,6,6,.80);text-align:center;padding-top:16vh}#learn h2,#over2 h2{font-weight:400;font-size:3rem;margin:0 0 2.4rem}#learn .r{display:flex;justify-content:center;gap:1.4rem}#learn .c{width:15rem;height:21rem}
+#over2{background:rgba(9,6,6,.62);text-align:center;padding-top:30vh}#over2 h2{font-size:6rem;margin-bottom:.8rem}#over2 p{font-size:1.3rem;color:var(--dim)}#over2 .big{margin:1.6rem auto}
+#load{position:fixed;inset:0;z-index:90;background:var(--ink);display:grid;place-items:center;font-family:var(--kai);font-size:9vh;transition:opacity .5s}
+</style></head><body><div id="load" role="status" aria-label="Loading"><span lang="zh-Hant">裂石</span></div><div id="view"></div><div class="vig"></div>
+<div id="ui"><canvas id="ring"></canvas><div id="hud"><div class="who m"><div class="nm" id="mn"></div><div class="hp"><b id="mb"></b><i id="mi"></i></div><div class="num" id="mt"></div></div><div class="who f"><div class="nm" id="fn"></div><div class="hp"><b id="fb"></b><i id="fi"></i></div><div class="ba"><i id="fs"></i></div><div class="num" id="ft"></div></div><div id="int"></div>
+<div id="plan"><div id="hint"></div><div id="br"></div><div id="row"></div><div id="side"></div></div><div id="df"></div></div><div id="tt"><b class="zh"></b><span></span></div></div>
+<div id="menu" class="on"><div class="in"><h1><b lang="zh-Hant">裂石</b><span>Split Stone</span></h1><button class="big" id="go"></button><p id="how"></p><button class="small" id="lang"></button></div><p id="credit">Motion: ACCAD, The Ohio State University, CC BY 3.0. Adapted.</p></div>
+<div id="learn"></div><div id="over2"></div>
+<script>
+setTimeout(()=>{const L=["lib/three.min.js","js/core.js","js/shim.js","js/model.js","js/clips.js","js/voices.js","js/moves.js","js/pics.js","js/hair.js","js/figure.js","js/sky.js","js/arena.js","js/sound.js","js/num.js","js/scene.js","js/duel.js","js/ui.js"];(function n(){const f=L.shift(),l=document.getElementById("load");if(!f){l.style.opacity=0;setTimeout(()=>l.remove(),600);return}const s=document.createElement("script");s.src=f;s.onload=()=>window.FY&&FY.skyImg&&!FY.skyOk?FY.skyImg.decode().then(()=>{FY.skyOk=1;n()},()=>{FY.skyImg=null;n()}):n();s.onerror=()=>{l.style.font="20px Georgia";l.textContent="A game file is missing: "+f};document.body.appendChild(s)})()},60);
+</script></body></html>

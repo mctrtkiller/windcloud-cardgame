@@ -1,0 +1,6 @@
+Split Stone. Story, characters, moves and rules are original.
+Motion: Open Motion Project, ACCAD, The Ohio State University, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Adapted.
+Body, skin, eyes, brows and teeth: MakeHuman system assets, CC0.
+Shape of the damage numerals: based on Marcellus, SIL Open Font License 1.1.
+Voices: computer-made, not modelled on any real person.
+3D engine: three.js, MIT licence (see lib/three-LICENSE.txt).

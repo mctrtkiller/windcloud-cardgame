@@ -1,0 +1,7 @@
+* text=auto eol=lf
+js/model.js -diff linguist-generated=true
+js/clips.js -diff linguist-generated=true
+js/voices.js -diff linguist-generated=true
+js/pics.js -diff linguist-generated=true
+js/sky.js -diff linguist-generated=true
+lib/* linguist-vendored=true
